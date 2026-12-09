@@ -132,7 +132,9 @@ def score(line):
 
 
 def main():
-    ranked = sorted(candidates(), key=score, reverse=True)
+    # Equal scores go to the shorter line: the same cat in fewer
+    # characters reads sharper, and size is the contest's own tie-break.
+    ranked = sorted(candidates(), key=lambda line: (-score(line), len(line)))
     winner = ranked[0]
     assert 1 <= len(winner) <= 200 and "\n" not in winner
 
